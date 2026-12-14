@@ -201,6 +201,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 .aiband{display:flex;flex-direction:column;gap:16px;justify-content:flex-start}
 .aiband h4{font-weight:500;font-size:clamp(28px,2.6vw,42px);letter-spacing:-.05em;line-height:.95}
 .aiband .tags span{font-size:13px;padding:6px 13px}
+.gx{flex:1 1 0;min-width:240px;height:100%;border-radius:16px;border:1px solid var(--line);padding:22px 26px;display:flex;flex-direction:column;justify-content:space-between;background:rgba(255,255,255,.35)}
+.gx .st{border-top:1px solid var(--line);padding-top:12px}
+.gx .n{font-weight:500;font-size:clamp(30px,3.2vw,54px);letter-spacing:-.05em;line-height:1}
+.gx .l{font-size:13.5px;color:var(--ink-2);margin-top:6px}
+.aiband .ab{font-size:15px;line-height:1.55;color:var(--ink-2);max-width:560px}
 .micro{display:grid;grid-template-columns:repeat(6,1fr);gap:20px 16px;margin-top:2vh;flex:1;align-content:center}
 .micro figure{min-width:0}
 .micro .tile{aspect-ratio:1;height:auto;width:100%;flex:none;background:#fff}
@@ -358,12 +363,13 @@ dialog .x{position:fixed;top:20px;right:26px;background:#fff;border:1px solid rg
   .side .tags{margin-top:6px}
   .fig .tile{height:auto!important}
   /* vertical reels + testimonials: swipe sideways like a feed */
-  .row.tall,.split .row{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
+  .row.tall,.split .row{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
   .row.tall::-webkit-scrollbar,.split .row::-webkit-scrollbar{display:none}
   .row.tall > .tile{width:44vw!important;scroll-snap-align:start}
   .split .row > .tile{width:auto!important;height:46vw!important;scroll-snap-align:start}
   .split .row > .tile img{height:100%;width:auto}
   .split{display:block;padding-top:16px}.split .col+.col{margin-top:28px}
+  .row.tall > .gx{flex:none!important;width:78vw;height:auto;scroll-snap-align:start;gap:14px}
   .aiband{display:block}.aiband h4{font-size:30px;margin-bottom:14px}
   /* tap to play badge (no hover on phones) */
   .row .tile.trio{aspect-ratio:16/9;height:auto!important}
@@ -589,12 +595,17 @@ const KANJI = ["壱","弐","参","肆","伍"];
 const SECTIONS = [
   {key:"Short Form", serif:"content", shape:"lilac", bg:"",
    vol:["400+","short-form videos, organic and paid"],
-   count:"Reels · Shorts · IPs · Testimonials",
+   count:"GrowthX · Ather · Shorts · Reels · IPs",
    flow:["Hook","Script","Shoot","Edit","Post"], tools:["pr","ae","higgs","claude","n8n"],
    w:{short:true,
-      intro:`400+ shorts and reels, organic and paid, for <b>GrowthX</b>, <b>Pice</b> and <b>Ather</b>. I built content IPs from scratch, wrote the hooks, kept a steady posting cadence and cut paid versions for testing. At GrowthX that took the channel from 2.5K to 550K subscribers.`,
-      tall:[[V("2026-09 Pice Product Explainer 2026"),"Product explainer"],[V("2026-11 Pice Re-Intro - Line Art"),"Re-intro, line art"],[V("2026-06 Supply Chain Finance Ad (Vertical)"),"SCF ad, AI-animated"],[V("2026-06 Video 1 - AI Crowd Ad (Vertical)"),"AI crowd ad"],[V("2026-10 Bill2EMI Ad - Video 2 (Vertical)"),"Bill2EMI ad"],[V("2026-03 Pice Reel - Shopkeeper"),"Reel, shopkeeper"],[V("2026-09 VoiceKhata Ad - Video 1 (Vertical)"),"VoiceKhata ad"],[V("2026-01 Republic Day 2026 Ad"),"100 small businesses"]],
-      testi:[[V("2025-12 Testimonial - Final"),"Customer testimonial, 2025"],[V("2026-08 SCF Customer Testimonial - Phone Distributor"),"Phone distributor, SCF"],[V("2025-12 Christmas 2025 - Testimonial"),"Customer testimonial"]]}},
+      intro:`At <b>GrowthX</b> I edited the founder-story shorts that took the channel from <b>2.5K to 550K subscribers</b>. Hook in the first second, pace that never lets go, graphics that make a business model click in under a minute. These four alone have pulled <b>15M+ views</b>.`,
+      tall:[[Y("khTat9lC5TI","6.6M views",.5625),"Crores from childhood memories"],[Y("0Jos57WJLKQ","5.6M views",.5625),"The Indian sneaker startup"],[Y("hJnzxk-uwHo","1.5M views",.5625),"Crores from cravings"],[Y("4BEkFGnAroY","1.3M views",.5625),"Crores from samosas"]],
+      stats:[["2.5K → 550K","subscribers on the channel"],["15M+","views on these four shorts"],["6.6M","on the biggest one"]],
+      ather:{h5:`Ather, <span class="serif">A–Z of Electric</span>`,
+        items:[[Y("1yGy95_TmnM","12.6K views",.5625),"E for Efficiency"],[Y("EjU8G3jXod8","11K views",.5625),"A for Acceleration"],[Y("oyCAKt2oxaw","9.3K views",.5625),"T for True Range"],[Y("mQhadwH0xzw","8.9K views",.5625),"W for Watts"],[Y("ENxF2loSHiI","8.8K views",.5625),"C for Charging"]],
+        h4:`One letter,<br><span class="serif">one EV idea.</span>`,
+        blurb:"A–Z of Electric is Ather Energy's explainer IP: 19 episodes, each taking one EV idea, from Acceleration to Watts, and making it simple in under a minute. I edited the series end to end, from the first cut through graphics, sound and final delivery. 120K+ views across the playlist.",
+        tags:["19 episodes","End-to-end edit","Explainer IP","120K+ views"]}}},
   {key:"Long Form", serif:"& brand films", shape:"arch", bg:"warm",
    vol:["25+","long-form, brand and launch films"],
    count:"YouTube · Pice · VoiceKhata · Tohands · Futurense",
@@ -621,7 +632,7 @@ const SECTIONS = [
       blurb:"100+ motion pieces for Pice, VoiceKhata, GrowthX and Ather. I start from the script and the VO: break it into beats, storyboard, design frames in Figma, then animate type, UI and icons in After Effects, cut to the voice and finished with sound design.",
       tags:["Kinetic type","UI motion","Explainers","Sound design"],
       trio:{label:"Mograph stories, 2025", items:[[V("2025-09 Mograph Story 1"),"Story 01, Welcome to Pice"],[V("2025-09 Mograph Story 2"),"Story 02"],[V("2025-09 Mograph Story 3"),"Story 03"]]},
-      small:[[V("2026-10 Pice Pay - Business to Growth"),"Pice Pay, business to growth"],[V("2026-10 Pice Pay - Every Payment Tells a Story"),"Every payment tells a story"],[Y("khTat9lC5TI","6.6M views",.5625),"GrowthX short"],[Y("oyCAKt2oxaw","A to Z of Electric",.5625),"Ather short"],[V("2026-10 Pice Pay - Map Network"),"Pice Pay, move the money"],[V("2026-07 Motion Graphics Ad - Video 4"),"Credit card motion ad"]]}},
+      small:[[V("2026-10 Pice Pay - Business to Growth"),"Pice Pay, business to growth"],[V("2026-10 Pice Pay - Every Payment Tells a Story"),"Every payment tells a story"],[V("2026-10 Pice Pay - Map Network"),"Pice Pay, move the money"],[V("2026-07 Motion Graphics Ad - Video 4"),"Credit card motion ad"]]}},
   {key:"Product Motion", serif:"in app & web", shape:"peach", bg:"tiles",
    vol:["40+","Lottie files shipped in-app"],
    count:"Pice app · Pice Capital · Pice web",
@@ -675,11 +686,10 @@ SECTIONS.forEach((s,i)=>{
     ${chrome(`${n} — ${s.key}`)}
     <div class="head"><h3>${s.key} <span class="serif">${s.serif}</span></h3><span class="mono ink-2">Hover to preview · click to play</span></div>`;
   if(w.short){
-    html += `<p class="intro">${w.intro}</p><div class="row tall">${w.tall.map(([it,l])=>tile(it,l)).join("")}</div>
+    html += `<p class="intro">${w.intro}</p><div class="row tall">${w.tall.map(([it,l])=>tile(it,l)).join("")}${w.stats?`<div class="gx"><span class="mono ink-2">GrowthX on YouTube</span>${w.stats.map(([n,l])=>`<div class="st"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("")}</div>`:""}</div>
       <div class="split">
-        <div class="col"><h5>In their <span class="serif">own words</span></h5><div class="row">${w.testi.map(([it,l])=>tile(it,l)).join("")}</div></div>
-        <div class="col aiband"><h4>AI is in my <span class="serif">toolkit,</span><br>not my taste.</h4>
-          ${tags(["<b>Claude</b> · scripts, hooks &amp; ideation","<b>Higgsfield</b> · AI video &amp; camera moves","Image-to-video","AI crowds &amp; scenes","AI characters &amp; animation","Voice &amp; regional dubbing","Upscaling &amp; clean-up","Prompt-to-storyboard"])}</div>
+        <div class="col"><h5>${w.ather.h5}</h5><div class="row">${w.ather.items.map(([it,l])=>tile(it,l)).join("")}</div></div>
+        <div class="col aiband"><h4>${w.ather.h4}</h4><p class="ab">${w.ather.blurb}</p>${tags(w.ather.tags)}</div>
       </div>`;
   } else {
     html += `<div class="row hero">${w.trio?trio(w.trio):tile(w.hero[0],w.hero[1])}
