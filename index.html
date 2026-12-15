@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Siddhant Choudhari — Portfolio 2026</title>
+<meta name="robots" content="noai, noimageai">
 <meta name="description" content="Video editor & motion designer, Bangalore. Ads that convert, motion that feels alive. Selected work from Pice, 2025–2026.">
 <meta name="author" content="Siddhant Choudhari">
 <meta name="theme-color" content="#F2F1ED">
@@ -409,6 +410,9 @@ dialog .x{position:fixed;top:20px;right:26px;background:#fff;border:1px solid rg
   .pills{flex-direction:column;gap:8px;margin-top:40px}
   .pills a b{flex:1;font-size:16px}
 }
+.page > .rights{position:absolute;bottom:24px;font-size:10.5px;letter-spacing:.08em}
+img,video{-webkit-user-drag:none;user-select:none}
+@media (max-width:900px){.page > .rights{position:static;margin-top:28px;line-height:1.6}}
 </style>
 </head>
 <body>
@@ -487,9 +491,9 @@ dialog .x{position:fixed;top:20px;right:26px;background:#fff;border:1px solid rg
       </div>
     </div>
     <div class="card c-ink"><span class="pill">Subscribers</span><div><div class="num">550K</div><div class="lab" style="color:#9a9892">YouTube channel scaled at GrowthX</div></div></div>
-    <div class="card c-orange"><span class="pill">Instagram / Meta</span><div><div class="num"><span class="tbd">00M</span></div><div class="lab">ad impressions</div></div></div>
+    <div class="card c-orange"><span class="pill">Instagram / Meta</span><div><div class="num">50M+</div><div class="lab">ad impressions on Meta, across my Pice ads</div></div></div>
     <div class="card c-violet"><span class="pill">Top 5 average</span><div><div class="num">5.7M</div><div class="lab">views across my five biggest shorts</div></div></div>
-    <div class="card c-red"><span class="pill">Installs</span><div><div class="num"><span class="tbd">00K</span></div><div class="lab">app installs driven by campaigns</div></div></div>
+    <div class="card c-red"><span class="pill">Installs</span><div><div class="num">40K+</div><div class="lab">app installs from those ads, as low as ₹10 each</div></div></div>
   </div>
 </section>
 
@@ -556,6 +560,7 @@ dialog .x{position:fixed;top:20px;right:26px;background:#fff;border:1px solid rg
     <a href="https://www.linkedin.com/in/siddhant-choudhari-26ab5a1aa" target="_blank" rel="noopener" style="--a:#9A7BEA"><i><svg class="ico"><use href="#i-in"/></svg></i><b>LinkedIn</b></a>
     <a href="tel:+919834883231" style="--a:#FFD21F"><i><svg class="ico"><use href="#i-phone"/></svg></i><b>+91 98348 83231</b></a>
   </div>
+  <p class="rights mono ink-2">© 2026 Siddhant Choudhari · All rights reserved · Not to be copied or reused without permission</p>
 </section>
 
 </main>
@@ -787,7 +792,7 @@ function openLb(t){
   if(t.dataset.yt){
     lbm.innerHTML=`<iframe class="${t.dataset.v==="1"?"v":""}" src="https://www.youtube-nocookie.com/embed/${t.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
   } else {
-    lbm.innerHTML=`<video controls playsinline autoplay></video>`;
+    lbm.innerHTML=`<video controls controlslist="nodownload noplaybackrate" disablepictureinpicture playsinline autoplay></video>`;
     const lv=lbm.querySelector("video"); lv.src=t.dataset.src; lv.onerror=()=>{ if(!lv.dataset.f){lv.dataset.f=1;lv.src=flat(t.dataset.src);} };
   }
   document.getElementById("lbt").textContent=t.dataset.title;
@@ -798,6 +803,10 @@ const closeLb=()=>{lbm.innerHTML="";lb.close();};
 lb.querySelector(".x").onclick=closeLb;
 lb.addEventListener("click",e=>{ if(e.target===lb||e.target.classList.contains("wrap")) closeLb(); });
 lb.addEventListener("cancel",e=>{e.preventDefault();closeLb();});
+
+/* light copy protection: no right-click save or drag on media */
+document.addEventListener("contextmenu",e=>{if(e.target.closest("video,img,.tile,.tv,.ph,dialog"))e.preventDefault()});
+document.addEventListener("dragstart",e=>{if(e.target.closest("img,video"))e.preventDefault()});
 </script>
 </body>
 </html>

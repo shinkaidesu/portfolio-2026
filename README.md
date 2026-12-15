@@ -12,3 +12,5 @@ Best viewed on desktop. Scroll, or use the arrow keys, to move between pages.
 
 ---
 Hand-built single-page site (HTML, CSS and vanilla JS), hosted on GitHub Pages.
+
+**© 2026 Siddhant Choudhari. All rights reserved.** This code, design and media are not licensed for reuse. Please don't copy or fork it as a template. See [LICENSE](LICENSE).
