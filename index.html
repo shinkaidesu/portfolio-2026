@@ -146,6 +146,15 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 .opener .big .serif{font-weight:300;letter-spacing:-.025em}
 .opener .kanji{position:absolute;top:calc(22vh + 150px);right:calc(9vw + 150px);transform:translate(50%,-50%);text-align:right;z-index:1}
 .opener .kanji .n{font-family:var(--mincho);font-weight:800;font-size:clamp(120px,14vw,230px);line-height:.9;letter-spacing:-.02em}
+.opener .topads{margin-bottom:auto;width:min(600px,46vw);display:flex;flex-direction:column;position:relative;z-index:2}
+.opener .topads > .mono{margin-bottom:10px}
+.ta{display:grid;grid-template-columns:34px 1fr auto 28px;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;transition:padding .25s}
+.ta:last-child{border-bottom:1px solid var(--line)}
+.ta .rk{font-family:var(--mono);font-size:11px;color:var(--ink-2)}
+.ta b{font-weight:500;font-size:15px;letter-spacing:-.02em;white-space:nowrap}
+.ta .st{font-size:12.5px;color:var(--ink-2);text-align:right;white-space:nowrap}
+.ta i{font-style:normal;font-size:9px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);padding-left:1px}
+.ta:hover{padding-left:8px}.ta:hover i{background:var(--orange)}
 .opener .base{display:grid;grid-template-columns:1fr 1.5fr .8fr;gap:44px;margin-top:5vh;padding-top:20px;border-top:1px solid var(--line);align-items:start}
 .opener .base p{font-size:14.5px;line-height:1.5;max-width:400px}
 .opener .base .count{margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-2);text-transform:uppercase}
@@ -371,6 +380,8 @@ dialog .x{position:fixed;top:20px;right:26px;background:#fff;border:1px solid rg
   .split .row > .tile img{height:100%;width:auto}
   .split{display:block;padding-top:16px}.split .col+.col{margin-top:28px}
   .row.tall > .gx{flex:none!important;width:78vw;height:auto;scroll-snap-align:start;gap:14px}
+  .opener .topads{order:9;width:100%;margin:28px 0 0}
+  .ta{grid-template-columns:26px 1fr 24px;row-gap:2px}.ta b{font-size:14px;white-space:normal}.ta .st{grid-column:2;grid-row:2;text-align:left;white-space:normal}.ta i{grid-column:3;grid-row:1/3}
   .aiband{display:block}.aiband h4{font-size:30px;margin-bottom:14px}
   /* tap to play badge (no hover on phones) */
   .row .tile.trio{aspect-ratio:16/9;height:auto!important}
@@ -492,7 +503,7 @@ img,video{-webkit-user-drag:none;user-select:none}
     </div>
     <div class="card c-ink"><span class="pill">Subscribers</span><div><div class="num">550K</div><div class="lab" style="color:#9a9892">YouTube channel scaled at GrowthX</div></div></div>
     <div class="card c-orange"><span class="pill">Instagram / Meta</span><div><div class="num">50M+</div><div class="lab">ad impressions on Meta, across my Pice ads</div></div></div>
-    <div class="card c-violet"><span class="pill">Top 5 average</span><div><div class="num">5.7M</div><div class="lab">views across my five biggest shorts</div></div></div>
+    <div class="card c-violet"><span class="pill">Loans</span><div><div class="num">₹1 Cr+</div><div class="lab">disbursed from one phone-POV ad, 116 loans</div></div></div>
     <div class="card c-red"><span class="pill">Installs</span><div><div class="num">40K+</div><div class="lab">app installs from those ads, as low as ₹10 each</div></div></div>
   </div>
 </section>
@@ -615,8 +626,8 @@ const SECTIONS = [
    vol:["25+","long-form, brand and launch films"],
    count:"YouTube · Pice · VoiceKhata · Tohands · Futurense",
    flow:["Script","Shoot","Edit","Graphics","Grade"], tools:["pr","ae","higgs","claude"],
-   w:{eyebrow:"Long Form", h4:`Ten minutes,<br><span class="serif">and nobody skips.</span>`,
-      blurb:"Long-form YouTube explainers cut tight, with charts and graphics that carry the argument, plus brand-led films for Pice, VoiceKhata, Tohands and Futurense: launch films, festive campaigns and the pieces a company is proud to put its name on. I take each one from script through shoot, edit, grade and sound, and keep the pace up long after the first minute.",
+   w:{eyebrow:"Long Form", h4:`Long-form edits,<br><span class="serif">brand-first films.</span>`,
+      blurb:"I edit long-form content and brand films. Long-form YouTube explainers with graphics built in, brand launch films that introduce a product, and campaign films for festive moments, for Pice, VoiceKhata, Tohands and Futurense. I take each one from script and shoot through edit, grade and sound.",
       tags:["Storytelling","Direction","Colour","Sound design"],
       hero:[V("2026-12 Long Form - Finance Explainer"),"YouTube explainer, personal finance"],
       small:[[V("2025-09 Pice Award Video 2025"),"Pice Award film, 2025"],[V("2025-10 Pice - How To Diwali"),"How to Diwali, festive campaign"],[Y("d_PSnXHc1Zw","Futurense",1.778),"Futurense Leadership Council"],[V("2026-06 VoiceKhata Launch Video"),"VoiceKhata launch"]]}},
@@ -624,11 +635,13 @@ const SECTIONS = [
    vol:["200+","unique ads, with multiple variations each"],
    count:"16:9 · 1:1 · 9:16 · multiple hooks · live on Meta",
    flow:["Strategy","Script","Shoot","Edit","Test"], tools:["pr","ae","claude","n8n"],
+   top:[[V("2026-04 Business Loan - POV Ad"),"Personal loan, phone POV","13.8M impressions · 116 loans · ₹1&nbsp;Cr+ disbursed"],[V("2026-06 POV Ad - Video 3"),"SCF credit line, phone POV","8.0M impressions"],[V("2026-02 Rent Pay Ad - AI"),"Rent pay, AI ad","1.2M impressions · 3.3K installs"],[V("2025-12 Testimonial - Final"),"Customer testimonial","2.3K installs at ₹10 each"],[V("2026-01 Republic Day 2026 Ad"),"Republic Day","1.0M impressions"]],
    w:{eyebrow:"Performance", h4:`A good ad makes you stay,<br><span class="serif">or makes you buy.</span>`,
-      blurb:"I owned performance content and content strategy at Pice end to end: the briefs, scripts, shoots, edits and the hook tests that decided what got scaled. Founder-led UGC, POV and news-style ads, each cut in 16:9, 1:1 and 9:16 with multiple hooks, then tested live on Meta.",
-      tags:["Content strategy","Meta ads","Hook testing","UGC","Regional cuts"],
-      hero:[V("2026-03 Credit Card Bill Pay - POV Ad"),"Credit card bill pay, POV"],
-      small:[[V("2026-04 Business Loan Ad - Hardik and Ascharya"),"Business Loan"],[V("2026-02 GST Pay Ad - Hardik and Ankit"),"GST Pay"],[V("2026-03 Education Fee Pay - POV Ad"),"Education Fee Pay"],[V("2026-05 Loans - News-Style Ad (Ascharya)"),"News-style ad"]]}},
+      blurb:"I owned performance content and content strategy at Pice end to end: the briefs, scripts, shoots, edits and the hook tests that decided what got scaled. The phone-POV format I built turned out to be Pice's best seller for loans, out-performing every agency video combined, so we scaled it to supplier credit, regional languages and fresh hooks. Real customer testimonials and AI-led ads brought in the cheapest installs.",
+      tags:["Phone POV","Founder-led UGC","Testimonials","Hook testing","Regional cuts"],
+      hero:[V("2026-04 Business Loan - POV Ad"),"Personal loan, phone POV · 13.8M impressions · ₹1 Cr+ disbursed"],
+      caps:true,
+      small:[[V("2026-06 POV Ad - Video 3"),"SCF credit line, phone POV","8.0M impressions on Meta"],[V("2025-12 Testimonial - Final"),"Testimonial","2.3K installs, ₹10 each"],[V("2026-02 Rent Pay Ad - AI"),"Rent pay, AI ad","1.2M impressions, 3.3K installs"],[V("2026-01 Republic Day 2026 Ad"),"Republic Day","1.0M impressions"],[V("2026-04 Business Loan Ad - Hardik and Ascharya"),"Founder-led ad","Hardik & Ascharya, loans"]]}},
   {key:"Motion Design", serif:"with rhythm", shape:"leaf", bg:"cool",
    vol:["100+","unique motion pieces"],
    count:"Product films · motion ads · explainers · shorts",
@@ -680,6 +693,7 @@ SECTIONS.forEach((s,i)=>{
     ${chrome(`Chapter ${n} — 第${kj}章`)}
     ${blob(s.shape,"width:300px;height:300px;right:9vw;top:22vh;opacity:.95")}
     <div class="kanji"><div class="n">${kj}</div></div>
+    ${s.top?`<div class="topads"><span class="mono ink-2">Top on Meta · Pice ad account</span>${s.top.map(([it,l,st],k)=>`<div class="ta" data-src="${enc(it.f)}" data-title="${l}" data-name="Top ${k+1}"><span class="rk">${pad(k+1)}</span><b>${l}</b><span class="st">${st}</span><i>▶</i></div>`).join("")}</div>`:""}
     <div class="big">${s.key}<br><span class="serif">${s.serif}</span></div>
     <div class="base">
       <div class="vol"><div class="n">${s.vol[0]}</div><div class="l">${s.vol[1]}</div><div class="count">${s.count}</div></div>
@@ -774,7 +788,7 @@ function fitRows(){
 addEventListener("load",()=>{const m=location.hash.match(/^#p(\d+)$/); if(m&&desktop()) track.scrollLeft=(+m[1])*innerWidth;});
 addEventListener("resize",()=>{fitRows(); if(desktop()) track.scrollLeft=cur()*innerWidth;}); addEventListener("load",fitRows); fitRows();
 
-document.querySelectorAll(".tv").forEach(tv=>tv.addEventListener("click",()=>openLb(tv)));
+document.querySelectorAll(".tv,.ta").forEach(tv=>tv.addEventListener("click",()=>openLb(tv)));
 document.querySelectorAll(".tile:not(.trio)").forEach(t=>{
   let v=t.querySelector("video");
   if(!t.dataset.yt && !t.classList.contains("auto") && matchMedia("(hover:hover)").matches){
