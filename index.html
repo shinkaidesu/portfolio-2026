@@ -345,9 +345,22 @@ dialog .meta b{font-weight:500;font-size:18px;letter-spacing:-.02em}
 dialog .x{position:fixed;top:20px;right:26px;background:#fff;border:1px solid rgba(0,0,0,.12);width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer}
 
 /* ---------- pager ---------- */
-.pager{position:fixed;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:60}
-.pager i{width:5px;height:5px;border-radius:50%;background:var(--ink);opacity:.25;cursor:pointer;transition:.2s}
-.pager i.on{opacity:1;transform:scale(1.6)}
+.pager{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:60;width:32px}
+.pager .ink{position:absolute;inset:0;pointer-events:none}
+.pager .ink b{position:absolute;left:50%;top:0;bottom:100%;width:7px;border-radius:999px;background:var(--ink);transform:translateX(-50%);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.pager .items{position:relative;display:flex;flex-direction:column;align-items:center}
+.pager .it{position:relative;width:32px;height:14px;display:grid;place-items:center;cursor:pointer;-webkit-appearance:none;appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit}
+.pager .it::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--ink);opacity:.18;transition:opacity .3s,transform .3s}
+.pager .it:hover::before{opacity:.6;transform:scale(1.5)}
+.pager .it.on::before{opacity:0}
+.pager .it.home{width:22px;height:22px;margin-bottom:8px;border-radius:50%;border:1px solid rgba(20,20,19,.45);color:var(--ink);transition:color .3s,background .3s}
+.pager .it.home::before{display:none}
+.pager .it.home svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.pager .it.home.on{color:var(--paper)}
+.pager .it.home:not(.on):hover{background:rgba(20,20,19,.06)}
+.pager .it em{position:absolute;right:38px;top:50%;transform:translate(6px,-50%);white-space:nowrap;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--ink);color:var(--paper);padding:5px 10px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.pager .it:hover em{opacity:1;transform:translate(0,-50%)}
 
 /* ---------- mobile: stack pages vertically ---------- */
 @media (max-width:900px){
@@ -357,7 +370,13 @@ dialog .x{position:fixed;top:20px;right:26px;background:#fff;border:1px solid rg
   .page{height:auto;min-height:100svh;padding:68px 20px 52px}
   .page > *,.page .row,.page .row.hero,.page .row.small,.page .row.tall,.page .split,.page .split .row{flex:none!important}
   .chrome{inset:18px 18px auto 18px}.chrome .mono{font-size:9.5px}
-  .pager{display:none}
+  .pager{top:auto;bottom:18px;right:16px;transform:none;width:auto}
+  .pager .ink,.pager .it:not(.home){display:none}
+  .pager .it.home{width:36px;height:36px;margin:0;background:rgba(251,250,247,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 10px 24px -12px rgba(20,20,19,.45);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s}
+  .pager .it.home svg{width:14px;height:14px}
+  .pager .it.home.on{color:var(--ink)}
+  .pager .it em{display:none}
+  .pager.away .it.home{opacity:1;pointer-events:auto;transform:none}
   .blob{transform:scale(.55);transform-origin:top right}
 
   /* ---- cover ---- */
@@ -777,7 +796,7 @@ img,video{-webkit-user-drag:none;user-select:none}
 </main>
 
 <dialog id="lb"><button class="x" aria-label="Close">×</button><div class="wrap"><div id="lbmedia"></div><div class="meta"><b id="lbt"></b><span class="mono ink-2" id="lbn"></span></div></div></dialog>
-<nav class="pager" id="pager"></nav>
+<nav class="pager" id="pager" aria-label="Pages"><div class="ink" aria-hidden="true"><b></b></div><div class="items"></div></nav>
 <div class="prog" id="prog"><i></i></div>
 <div class="pgc mono" id="pgc"><b>01</b><em>いち</em></div>
 
@@ -953,7 +972,23 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
 const track=document.getElementById("track");
 const pages=[...document.querySelectorAll(".page")];
 const pager=document.getElementById("pager");
-pages.forEach((p,i)=>{const d=document.createElement("i");d.title=p.dataset.label||"";d.onclick=()=>go(i);pager.appendChild(d);});
+const pItems=pager.querySelector(".items"), inkB=pager.querySelector(".ink b");
+pages.forEach((p,i)=>{const d=document.createElement("button");d.type="button";d.className="it"+(i===0?" home":"");
+  const lab=(p.dataset.label||"").replace(" · work"," · Work");d.setAttribute("aria-label",i===0?"Home":lab);
+  d.innerHTML=(i===0?'<svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5Z"/></svg>':"")+`<em>${i===0?"Home":lab}</em>`;
+  d.onclick=()=>{ if(desktop()) go(i); else p.scrollIntoView({behavior:"smooth"}); };
+  pItems.appendChild(d);});
+let pActive=-1, pActiveInit=0;
+function setActive(i){
+  if(i===pActive) return; pActive=i;
+  const its=[...pItems.children]; its.forEach((d,j)=>d.classList.toggle("on",j===i));
+  const it=its[i]; if(!it) return;
+  const H=pItems.offsetHeight, cy=it.offsetTop+it.offsetHeight/2, sz=i===0?22:7;
+  const top=cy-sz/2, bot=H-(cy+sz/2), prevTop=parseFloat(inkB.style.top)||top, down=top>prevTop;
+  const fast="cubic-bezier(.7,0,.2,1)", lead=`.38s ${fast}`, trail=`.72s ${fast} .05s`;
+  inkB.style.transition=pActiveInit?`top ${down?trail:lead},bottom ${down?lead:trail},width .35s cubic-bezier(.2,.8,.2,1)`:"none";
+  inkB.style.top=top+"px"; inkB.style.bottom=bot+"px"; inkB.style.width=sz+"px"; pActiveInit=1;
+}
 const desktop=()=>innerWidth>900;
 const cur=()=>Math.round(track.scrollLeft/innerWidth);
 function go(i){ i=Math.max(0,Math.min(pages.length-1,i)); track.scrollTo({left:i*innerWidth,behavior:"smooth"}); }
@@ -974,7 +1009,7 @@ document.querySelectorAll("[data-go]").forEach(li=>li.onclick=()=>{const el=docu
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{
   const p=e.target, on=e.isIntersecting;
-  if(on){const i=pages.indexOf(p);pager.querySelectorAll("i").forEach((d,j)=>d.classList.toggle("on",j===i));}
+  if(on) setActive(pages.indexOf(p));
   p.querySelectorAll(".tile.auto video").forEach(v=>{ if(on){ if(!v.getAttribute("src")&&v.dataset.src) v.src=v.dataset.src; v.play().catch(()=>{}); } else v.pause(); });
 }),{threshold:.55});
 
@@ -1117,7 +1152,7 @@ let ticking=0;
 function upd(){
   ticking=0; const W=innerWidth, dsk=desktop(); let r;
   if(dsk) r=track.scrollLeft/Math.max(1,track.scrollWidth-W);
-  else { const se=document.scrollingElement; r=Math.max(se.scrollTop/Math.max(1,se.scrollHeight-innerHeight), track.scrollTop/Math.max(1,track.scrollHeight-track.clientHeight)); }
+  else { const se=document.scrollingElement; pager.classList.toggle("away",se.scrollTop>innerHeight*.6); r=Math.max(se.scrollTop/Math.max(1,se.scrollHeight-innerHeight), track.scrollTop/Math.max(1,track.scrollHeight-track.clientHeight)); }
   prog.style.transform=`scaleX(${Math.min(1,Math.max(0,r)).toFixed(4)})`;
   if(dsk){
     const x=track.scrollLeft/W, i=Math.min(pages.length-1,Math.round(x));
